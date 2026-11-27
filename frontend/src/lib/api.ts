@@ -108,10 +108,14 @@ export type User = {
 };
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+const DEFAULT_API_BASE =
+  process.env.NODE_ENV === "production"
+    ? "https://stock-portfolio-backend-w9n8.onrender.com"
+    : "http://127.0.0.1:8000";
 
 function getApiBase() {
   const configuredBase = process.env.NEXT_PUBLIC_API_BASE_URL?.trim();
-  const apiUrl = new URL(configuredBase || "http://127.0.0.1:8000");
+  const apiUrl = new URL(configuredBase || DEFAULT_API_BASE);
   const frontendHost = typeof window === "undefined" ? "" : window.location.hostname;
   if (LOCAL_HOSTS.has(frontendHost) && LOCAL_HOSTS.has(apiUrl.hostname)) {
     apiUrl.hostname = frontendHost;

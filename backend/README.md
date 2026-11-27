@@ -62,9 +62,12 @@ FRONTEND_ORIGINS=https://your-production-frontend.vercel.app
 
 Vercel and Render use different sites by default, so `SameSite=None` must be
 paired with HTTPS and secure cookies. Keep `FRONTEND_ORIGINS` to the exact
-production Vercel origin; use comma-separated exact origins only if multiple
-frontends need access. Set `NEXT_PUBLIC_API_BASE_URL` in Vercel to the HTTPS
-Render API URL.
+production Vercel origin, without a trailing slash. This value controls both
+CORS and CSRF origin validation. Once Vercel assigns the frontend domain,
+replace the placeholder with that exact `https://` origin in Render. Use
+comma-separated exact origins only for additional frontends that need access.
+Set `NEXT_PUBLIC_API_BASE_URL` in Vercel to
+`https://stock-portfolio-backend-w9n8.onrender.com`.
 
 The backend creates the parent directory for a file-backed SQLite
 `DATABASE_URL` before opening the database. If `DATABASE_URL` is unset, local

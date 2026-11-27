@@ -23,6 +23,16 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Set `FRONTEND_ORIGINS` to a comma-separated list of the exact frontend origins when using a different host or port. `NEXT_PUBLIC_API_BASE_URL` configures the API URL used by the browser and must be set when building for production.
 
+## Vercel production configuration
+
+In the Vercel project settings, add this environment variable for Production (and Preview if those deployments should use the same backend):
+
+```text
+NEXT_PUBLIC_API_BASE_URL=https://stock-portfolio-backend-w9n8.onrender.com
+```
+
+Next.js inlines `NEXT_PUBLIC_` variables at build time, so set the value before building and redeploy after changing it. The frontend centrally falls back to this Render API in production and to `http://127.0.0.1:8000` in local development.
+
 ## Pages
 
 - `/` — portfolio overview
